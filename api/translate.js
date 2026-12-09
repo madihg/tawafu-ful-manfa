@@ -10,7 +10,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import OpenAI from "openai";
-import { POEM_LINES, LANGUAGES } from "../poem.js";
+import { POEM_LINES, LANGUAGES } from "../public/poem.js";
 
 const FAILED = "Translation failed";
 

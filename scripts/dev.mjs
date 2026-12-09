@@ -23,7 +23,7 @@ if (existsSync(envFile)) {
   }
 }
 
-const { POEM_LINES, LANGUAGES } = await import("../poem.js");
+const { POEM_LINES, LANGUAGES } = await import("../public/poem.js");
 const handler = mock ? null : (await import("../api/translate.js")).default;
 
 const TYPES = {
@@ -67,7 +67,7 @@ createServer(async (req, res) => {
     return res.end("Not found");
   }
   res.setHeader("Content-Type", TYPES[extname(path)]);
-  res.end(await readFile(join(root, path)));
+  res.end(await readFile(join(root, "public", path)));
 }).listen(port, () => {
   console.log(`Tawafu fil Manfa on http://localhost:${port}${mock ? " (mock translations)" : ""}`);
 });

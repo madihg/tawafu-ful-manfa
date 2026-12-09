@@ -2,7 +2,7 @@
 // the poem's own lines and the listed languages. Calls no model.
 
 import assert from "node:assert/strict";
-import { POEM_LINES, LANGUAGES } from "../poem.js";
+import { POEM_LINES, LANGUAGES } from "../public/poem.js";
 import handler from "../api/translate.js";
 
 assert.equal(POEM_LINES.length, 25, "the poem has 25 lines");

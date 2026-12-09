@@ -11,12 +11,12 @@ clears the panel. First published in re·mediate, Issue 4 (December 2025).
 ## How it is built
 
 No framework and no build step: the page is three static files and the
-translations come from one serverless function.
+translations come from one serverless function. The page lives in `public/`.
 
 | File | What it is |
 | --- | --- |
-| `index.html`, `style.css`, `app.js` | The page: two panels, drag and drop, the About dialog |
-| `poem.js` | The 25 lines and the 7 languages, shared by the page and the function |
+| `public/index.html`, `style.css`, `app.js` | The page: two panels, drag and drop, the About dialog |
+| `public/poem.js` | The 25 lines and the 7 languages, shared by the page and the function |
 | `api/translate.js` | `GET /api/translate?line=3&language=French`, answers `{ openai, anthropic, mistral }` |
 | `scripts/dev.mjs` | Local server |
 | `scripts/check.mjs` | Checks the poem and the function's guards, calls no model |
