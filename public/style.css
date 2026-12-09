@@ -1,0 +1,309 @@
+/* Tawafu fil Manfa: black rules on white, Times, nothing rounded. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Fixed header */
+.poetry-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: #ffffff;
+  border-bottom: 2px solid #000000;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.poetry-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.poetry-select,
+.poetry-about-button {
+  border: 1px solid #000000;
+  border-radius: 0;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.poetry-select {
+  width: 160px;
+  padding: 0 32px 0 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.poetry-about-button {
+  padding: 6px 12px;
+}
+
+.poetry-about-button:hover,
+.poetry-select:hover {
+  background-color: #f0f0f0;
+}
+
+:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+/* Two panels */
+.poetry-container {
+  width: 100%;
+  min-height: calc(100vh - 60px);
+  display: flex;
+  background-color: #ffffff;
+  margin-top: 60px;
+}
+
+.poetry-panel {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  position: relative;
+}
+
+.poetry-left-panel {
+  border-right: 2px solid #000000;
+}
+
+.poetry-left-panel.drag-over {
+  background-color: #f7f7f7;
+}
+
+/* Poem lines */
+.poetry-poem-line {
+  -webkit-tap-highlight-color: transparent;
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  padding: 8px;
+  margin-bottom: 8px;
+  cursor: move;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.1s;
+}
+
+.poetry-poem-line:hover {
+  background-color: #f0f0f0;
+}
+
+.poetry-poem-line.dragging {
+  opacity: 0.5;
+  background-color: #e0e0e0;
+}
+
+.poetry-poem-line-mobile {
+  cursor: pointer;
+}
+
+.poetry-poem-line-mobile:hover {
+  background-color: #e8e8e8;
+}
+
+.poetry-poem-line-mobile:active {
+  background-color: #d0d0d0;
+}
+
+/* Translations */
+.poetry-drop-zone-text {
+  text-align: center;
+  color: #666666;
+  font-style: italic;
+  padding: 20px;
+}
+
+.poetry-translation-container {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.poetry-original-line {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-bottom: 1px solid #000000;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  text-align: start;
+}
+
+.poetry-clickable {
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.poetry-clickable:hover {
+  background-color: #f0f0f0;
+}
+
+.poetry-translation-options {
+  margin-top: 16px;
+}
+
+.poetry-translation-option {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  padding: 8px;
+  margin-bottom: 4px;
+}
+
+.poetry-model-label {
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  color: #666666;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* About */
+.poetry-about-modal {
+  width: calc(100% - 24px);
+  max-width: 600px;
+  padding: 24px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.poetry-about-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.poetry-about-modal h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.poetry-about-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: #666666;
+}
+
+.poetry-about-content {
+  padding: 12px 0 0;
+  line-height: 1.6;
+}
+
+.poetry-about-content p {
+  margin: 0 0 16px;
+}
+
+.poetry-about-credit {
+  margin-top: 20px;
+  font-style: italic;
+  color: #666666;
+  border-top: 1px solid #cccccc;
+  padding-top: 12px;
+}
+
+.poetry-loading {
+  color: #666666;
+  font-style: italic;
+}
+
+/* Phones: translations on top, poem below, tap instead of drag */
+@media (max-width: 767px) {
+  .poetry-header {
+    height: 50px;
+    padding: 0 8px;
+  }
+
+  .poetry-header-controls {
+    gap: 8px;
+  }
+
+  .poetry-select,
+  .poetry-about-button {
+    height: 34px;
+  }
+
+  .poetry-about-button {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .poetry-container {
+    flex-direction: column;
+    min-height: calc(100vh - 50px);
+    margin-top: 50px;
+  }
+
+  .poetry-left-panel {
+    border-right: none;
+    border-bottom: 2px solid #000000;
+    min-height: 50vh;
+  }
+
+  .poetry-right-panel {
+    min-height: 50vh;
+  }
+
+  .poetry-panel {
+    padding: 8px;
+  }
+
+  .poetry-poem-line {
+    padding: 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    touch-action: manipulation;
+  }
+
+  .poetry-translation-container {
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+
+  .poetry-translation-option {
+    padding: 6px;
+    margin-bottom: 3px;
+  }
+}

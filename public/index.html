@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tawafu fil Manfa</title>
+    <meta name="description" content="An interactive piece on the instability of meaning in translation, based on a poem by Sargon Boulus." />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="poetry-header">
+      <div class="poetry-header-controls">
+        <select id="language" class="poetry-select" aria-label="Target language"></select>
+        <button id="about-open" class="poetry-about-button" type="button">About</button>
+      </div>
+    </header>
+
+    <main class="poetry-container">
+      <section id="output" class="poetry-panel poetry-left-panel" aria-label="Translations" aria-live="polite">
+        <div id="status" class="poetry-drop-zone-text" hidden></div>
+        <div id="translations"></div>
+      </section>
+      <section class="poetry-panel poetry-right-panel" aria-label="Poem lines">
+        <div id="poem" dir="rtl" lang="ar"></div>
+      </section>
+    </main>
+
+    <dialog id="about" class="poetry-about-modal" aria-labelledby="about-title">
+      <button id="about-close" class="poetry-about-close" type="button" aria-label="Close">&times;</button>
+      <h2 id="about-title">About This Piece</h2>
+      <div class="poetry-about-content">
+        <p>
+          Based on <em lang="ar">طواف في المنفى</em> (Perambulation in Exile) by <em lang="ar">سركون بولص</em> (Sargon Boulus), this interactive piece explores the instability of meaning in translation.
+        </p>
+        <p>
+          Each Arabic line appears on the right side of the screen. As you drag it leftward, the line is rendered into three different English translations. With each movement, meaning shifts: some phrases dilute, others fracture, others multiply into strange new configurations.
+        </p>
+        <p>
+          Translation here becomes visible and unstable. The model, the language, even the motion of dragging each line, all act as lenses that reshape the original. Loss becomes palpable. So does mutation.
+        </p>
+        <p>
+          This is not an effort to fix meaning but to expose its volatility across tongues, across systems, across time.
+        </p>
+        <p class="poetry-about-credit">instagram.com/yalla_halim</p>
+      </div>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
